@@ -7,7 +7,7 @@ Each message has the following basic structure:
 {
     "type": <message type>,
     "uuid": <message uuid>,
-    "sender": <sender service>,
+    "sender": <sender service or sender client address>,
     "pref_dest": <preferred receiving service>,
     "content": <message payload>
 }

@@ -18,7 +18,7 @@ On macOS, it's easiest to install Docker using Homebrew Cask:
 ### Windows
 You can get Docker for Windows from the [Docker store][docker-windows]
 
-After installing Docker, don't forget to run it!
+# After installing Docker, don't forget to run it!
 
 ## Configuration
 Currently, you only need to choose a password for the database by creating a

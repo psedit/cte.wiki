@@ -64,6 +64,12 @@ To downgrade 1 revision use
 docker-compose run migration alembic downgrade -1
 ```
 
+And to upgrade 1 revision use
+
+```sh
+docker-compose run migration alembic upgrade 1
+```
+
 [docker-install]: https://docs.docker.com/install/
 [docker-compose-install]: https://docs.docker.com/compose/install/
 [docker-windows]: https://store.docker.com/editions/community/docker-ce-desktop-windows

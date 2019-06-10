@@ -55,7 +55,7 @@ to True/1 to leave anyway, losing all file modifications.
 }
 ```
 
-#### File output
+### File output
 
 #### `file-list-request`
 Messages for requesting a list of the available files in the server (send by 

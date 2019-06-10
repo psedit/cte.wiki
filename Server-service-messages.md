@@ -118,7 +118,14 @@ Saves the modifications of the file on the server to disk.
 }
 ```
 
-
+#### `file-client-idle`
+Makes client in the specified file idle. Idle status is removed when the 
+client sends a cursor move request or delta.
+```
+{
+    "file_path": <relative path of the file>
+}
+```
 
 
 ### Cursor movement
@@ -146,7 +153,7 @@ Broadcast of the new cursor position of the specified client.
 
 #### `cursor-list-request`
 Request for the cursor list for the specified file and the corresponding 
-response message.
+response message. Also returns idle status along with the position.
 ```
 {
     "file_path": <relative path of the file>
@@ -156,7 +163,7 @@ response message.
 #### `cursor-list-response`
 ```
 {
-    "cursor_list": <list of cursors: [username, row, column]>
+    "cursor_list": <list of cursors: [username, row, column, idle]>
 }
 ```
 

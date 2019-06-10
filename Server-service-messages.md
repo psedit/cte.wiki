@@ -44,10 +44,14 @@ in their editor.
 #### `file-leave`
 Leaves the file, undoing the `file-join` message.
 Clients should always leave the file when closing the file/tab on the client side, 
-such that unused files can be removed from server RAM.
+such that unused files can be removed from server RAM. When the file is unsaved,
+and the client is the last one accessing the file, does not remove the client but 
+instead sends an exception message warning the user (see below). Set `force_exit` 
+to True/1 to leave anyway, losing all file modifications.
 ```
 {
     "file_path": <file to leave>
+    "force_exit": <flag to allow losing unsaved changes>
 }
 ```
 

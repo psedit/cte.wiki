@@ -20,6 +20,7 @@ The list below details the specific fields of the `content` field for each messa
 
 Sends a message to all listed clients.
 #### `broadcast`
+```
 {
     "address_list": <addresses to broadcast to> 
     "msg": <payload message>
@@ -39,6 +40,7 @@ eligible for `file-content-request` and `cursor-move` messages. Clients are expe
 to join multiple files, corresponding to which files are opened (in tabs for example) 
 in their editor.
 #### `file-join`
+```
 {
     "address": <address which joins the file> 
     "file_path": <file to join>
@@ -49,6 +51,7 @@ Leaves the file, undoing the `file-join` message.
 Clients should always leave the file when closing the file/tab on the client side, 
 such that unused files can be removed from server RAM.
 #### `file-leave`
+```
 {
     "address": <address which leaves the file> 
     "file_path": <file to leave>

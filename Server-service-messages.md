@@ -72,8 +72,7 @@ client) and the corresponding response (send by the server).
 #### `file-list-response`
 ```
 {
-    "address": <address to send the directory tree to>
-    "dir_tree": <directory tree of the server files"
+    "root_tree": <directory tree of the server files"
 }
 ```
 
@@ -82,7 +81,7 @@ Broadcast variant of the above messages. Used by the server when the file
 list is updated.
 ```
 {
-    "dir_tree": <directory tree of the server files"
+    "root_tree": <directory tree of the server files"
 }
 ```
 

@@ -94,7 +94,7 @@ Sends back the requested file data to the client. Send by the server only.
 Add the file to the server, optionally filling its contents with `file_content` if non-empty.
 ```
 {
-    "file_path": <path of file, empty if file is new>,
+    "old_path": <path of file, empty if file is new>,
     "new_path": <new path of file, empty if file is deleted>
     "file_content": <the content of the file as a string>
 }

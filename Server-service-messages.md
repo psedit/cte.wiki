@@ -43,12 +43,12 @@ Tells the server that the specified client joins the file, after which it become
 Leaves the file, undoing the `file-join` message. Clients should always leave the file when closing the file/tab on the client side, such that unused files can be removed from server RAM. When the file is unsaved, and the client is the last one accessing the file, does not remove the client but instead sends an exception message warning the user (see below). Set `force_exit` to True/1 to leave anyway, losing all file modifications.
 ```
 {
-    "file_path": <file to leave>
+    "file_path": <file to leave>,
     "force_exit": <flag to allow losing unsaved changes>
 }
 ```
 
-### File output
+### File General
 
 #### `file-list-request`
 Messages for requesting a list of the available files in the server (send by client) and the corresponding response (send by the server). 
@@ -60,7 +60,7 @@ Messages for requesting a list of the available files in the server (send by cli
 #### `file-list-response`
 ```
 {
-    "root_tree": <directory tree of the server files"
+    "root_tree": <directory tree of the server files>
 }
 ```
 
@@ -68,7 +68,7 @@ Messages for requesting a list of the available files in the server (send by cli
 Broadcast variant of the above messages. Used by the server when the file list is updated.
 ```
 {
-    "root_tree": <directory tree of the server files"
+    "root_tree": <directory tree of the server files>
 }
 ```
 
@@ -78,7 +78,7 @@ Requests a block of the specified file. If `length` is -1, returns until the las
 {
     "file_path": <requested file path>,
     "start": <first requested row>,
-    "length": <requested block length>,
+    "length": <requested block length>
 }
 ```
 
@@ -89,6 +89,24 @@ Sends back the requested file data to the client. Send by the server only.
     "file_content": <contents of the file>
 }
 ```
+
+#### `file-new`
+Add the file to the server, optionally filling its contents with `file_content` if non-empty.
+```
+{
+    "file_path": <path of new file>,
+    "file_content": <the content of the file as a string>
+}
+```
+
+#### `file-delete`
+Deletes the specified file from the server.
+```
+{
+    "file_path": <path of the to-be-deleted file>
+}
+```
+
 
 ### File input
 
@@ -122,7 +140,7 @@ Makes client in the specified file idle. Idle status is removed when the client 
 Moves the client's cursor to the specified location within the file.
 ```
 {
-    "file_path": <relative path of the file>
+    "file_path": <relative path of the file>,
     "row": <cursor position row>,
     "column": <cursor position column>
 }
@@ -132,8 +150,8 @@ Moves the client's cursor to the specified location within the file.
 Broadcast of the new cursor position of the specified client.
 ```
 {
-    "username": <username of moving client>
-    "file_path": <relative path of the file>
+    "username": <username of moving client>,
+    "file_path": <relative path of the file>,
     "row": <cursor position row>,
     "column": <cursor position column>
 }
@@ -150,7 +168,7 @@ Request for the cursor list for the specified file and the corresponding respons
 #### `cursor-list-response`
 ```
 {
-    "cursor_list": <list of cursors: (username, row, column, idle)>
+    "cursor_list": <list of cursors: [username, row, column, idle]>
 }
 ```
 

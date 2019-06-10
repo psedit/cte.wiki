@@ -13,6 +13,8 @@ Each message has the following basic structure:
 }
 ```
 
+Note that the `sender` field contains the necessary information for the server to give an appropriate response. It is a list which contains the client address (at index 0) and the username (at index 1). 
+
 ## Message list
 The list below details the specific fields of the `content` field for each message type and a short description.
 
@@ -35,7 +37,6 @@ to join multiple files, corresponding to which files are opened (in tabs for exa
 in their editor.
 ```
 {
-    "address": <address which joins the file> 
     "file_path": <file to join>
 }
 ```
@@ -46,7 +47,6 @@ Clients should always leave the file when closing the file/tab on the client sid
 such that unused files can be removed from server RAM.
 ```
 {
-    "address": <address which leaves the file> 
     "file_path": <file to leave>
 }
 ```
@@ -58,7 +58,6 @@ Messages for requesting a list of the available files in the server (send by
 client) and the corresponding response (send by the server). 
 ```
 {
-    "address": <address of the client which requested the directory tree>
 }
 ```
 
@@ -87,7 +86,6 @@ the `file-join` message.
     "file_path": <requested file path>,
     "start": <first requested row>,
     "end": <last requested row>,
-    "address": <address of the client which requested the file>
 }
 ```
 
@@ -106,7 +104,6 @@ Sends back the requested file data to the client. Send by the server only.
 Moves the client's cursor to the specified location within the file.
 ```
 {
-    "address": <address of moving client>
     "file_path: <relative path of the file>
     "row": <cursor position row>,
     "column": <cursor position column>
@@ -117,13 +114,21 @@ Moves the client's cursor to the specified location within the file.
 Broadcast of the new cursor position of the specified client.
 ```
 {
-    "address": <address of moving client>
+    "username": <username of moving client>
     "file_path: <relative path of the file>
     "row": <cursor position row>,
     "column": <cursor position column>
 }
 ```
 
+#### `cursors-request`
+Requests the cursor list for the specified file.
+```
+{
+    "file_path: <relative path of the file>
+    "cursor_list": <list of cursors: [username, row, column]>
+}
+```
 
 ### File locks
 

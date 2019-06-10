@@ -34,7 +34,10 @@ Sends a message to all listed clients.
 }
 ```
 
-Tells the server that the specified client joins the file, after which it becomes eligible for `file-content-request` and `cursor-move` messages. Clients are expected to join multiple files, corresponding to which files are opened (in tabs for example) in their editor.
+Tells the server that the specified client joins the file, after which it becomes 
+eligible for `file-content-request` and `cursor-move` messages. Clients are expected 
+to join multiple files, corresponding to which files are opened (in tabs for example) 
+in their editor.
 #### `file-join`
 {
     "address": <address which joins the file> 
@@ -43,7 +46,8 @@ Tells the server that the specified client joins the file, after which it become
 ```
 
 Leaves the file, undoing the `file-join` message.
-Clients should always leave the file when closing the file/tab on the client side, such that unused files can be removed from server RAM.
+Clients should always leave the file when closing the file/tab on the client side, 
+such that unused files can be removed from server RAM.
 #### `file-leave`
 {
     "address": <address which leaves the file> 
@@ -53,7 +57,8 @@ Clients should always leave the file when closing the file/tab on the client sid
 
 #### File I/O
 
-Messages for requesting a list of the available files in the server (send by client) and the corresponding response (send by the server). 
+Messages for requesting a list of the available files in the server (send by 
+client) and the corresponding response (send by the server). 
 #### `file-list-request`
 ```
 {
@@ -69,7 +74,8 @@ Messages for requesting a list of the available files in the server (send by cli
 }
 ```
 
-Broadcast variant of the above messages. Used by the server when the file list is updated.
+Broadcast variant of the above messages. Used by the server when the file 
+list is updated.
 #### `file-list-broadcast`
 ```
 {
@@ -77,8 +83,9 @@ Broadcast variant of the above messages. Used by the server when the file list i
 }
 ```
 
-Requests a block of the specified file. If `end` is -1, returns until the last line.
-Only send this message if the client has joined the file in question using the `file-join` message.
+Requests a block of the specified file. If `end` is -1, returns until the last 
+line. Only send this message if the client has joined the file in question using 
+the `file-join` message.
 #### `file-content-request`
 ```
 {

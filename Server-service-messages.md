@@ -139,6 +139,6 @@ Broadcast of the new cursor position of the specified client.
 #### `file-request-lock`
 ```
 {
-    _To be determined
+    To be determined
 }
 ```

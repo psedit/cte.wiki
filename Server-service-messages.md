@@ -1,5 +1,7 @@
 The CTE server employs various macroservices for functions like file i/o, client management, etc. These services communicate communicate by way of messages through the MessageBus service.
 
+Most of these messages will be send from and to the connected clients, which will be expected to communicate via this system.
+
 ## Basic structure
 Each message has the following basic structure:
 
@@ -21,20 +23,16 @@ The list below details the specific fields of the `content` field for each messa
 ### General messages
 
 #### `net-send`
-Sends a message to all listed clients. All response messages are send via this message type,
-which is why response messages do not contain an `address` field.
+Sends a message to all listed clients. All response and broadcast messages are send via this message type, which is why response messages do not contain an `address` field.
 ```
 {
-    "address_list": <address(es) to which response is sent>,
+    "response_addrs": <address(es) to which response is sent>,
     "msg": <message to be sent to client>
 }
 ```
 
 #### `file-join`
-Tells the server that the specified client joins the file, after which it becomes 
-eligible for `file-content-request` and `cursor-move` messages. Clients are expected 
-to join multiple files, corresponding to which files are opened (in tabs for example) 
-in their editor.
+Tells the server that the specified client joins the file, after which it becomes eligible for `file-content-request` and `cursor-move` messages. Clients are expected to join multiple files, corresponding to which files are opened (in tabs for example) in their editor.
 ```
 {
     "file_path": <file to join>
@@ -42,12 +40,7 @@ in their editor.
 ```
 
 #### `file-leave`
-Leaves the file, undoing the `file-join` message.
-Clients should always leave the file when closing the file/tab on the client side, 
-such that unused files can be removed from server RAM. When the file is unsaved,
-and the client is the last one accessing the file, does not remove the client but 
-instead sends an exception message warning the user (see below). Set `force_exit` 
-to True/1 to leave anyway, losing all file modifications.
+Leaves the file, undoing the `file-join` message. Clients should always leave the file when closing the file/tab on the client side, such that unused files can be removed from server RAM. When the file is unsaved, and the client is the last one accessing the file, does not remove the client but instead sends an exception message warning the user (see below). Set `force_exit` to True/1 to leave anyway, losing all file modifications.
 ```
 {
     "file_path": <file to leave>
@@ -58,8 +51,7 @@ to True/1 to leave anyway, losing all file modifications.
 ### File output
 
 #### `file-list-request`
-Messages for requesting a list of the available files in the server (send by 
-client) and the corresponding response (send by the server). 
+Messages for requesting a list of the available files in the server (send by client) and the corresponding response (send by the server). 
 ```
 {
 }
@@ -73,8 +65,7 @@ client) and the corresponding response (send by the server).
 ```
 
 #### `file-list-broadcast`
-Broadcast variant of the above messages. Used by the server when the file 
-list is updated.
+Broadcast variant of the above messages. Used by the server when the file list is updated.
 ```
 {
     "root_tree": <directory tree of the server files"
@@ -82,14 +73,12 @@ list is updated.
 ```
 
 #### `file-content-request`
-Requests a block of the specified file. If `end` is -1, returns until the last 
-line. Only send this message if the client has joined the file in question using 
-the `file-join` message.
+Requests a block of the specified file. If `length` is -1, returns until the last line. Only send this message if the client has joined the file in question using the `file-join` message.
 ```
 {
     "file_path": <requested file path>,
     "start": <first requested row>,
-    "end": <last requested row>,
+    "length": <requested block length>,
 }
 ```
 
@@ -118,9 +107,8 @@ Saves the modifications of the file on the server to disk.
 }
 ```
 
-#### `file-client-idle`
-Makes client in the specified file idle. Idle status is removed when the 
-client sends a cursor move request or delta.
+#### `file-client-make-idle`
+Makes client in the specified file idle. Idle status is removed when the client sends a cursor move request or delta.
 ```
 {
     "file_path": <relative path of the file>
@@ -152,8 +140,7 @@ Broadcast of the new cursor position of the specified client.
 ```
 
 #### `cursor-list-request`
-Request for the cursor list for the specified file and the corresponding 
-response message. Also returns idle status along with the position.
+Request for the cursor list for the specified file and the corresponding response message. Also returns idle status along with the position.
 ```
 {
     "file_path": <relative path of the file>
@@ -163,7 +150,7 @@ response message. Also returns idle status along with the position.
 #### `cursor-list-response`
 ```
 {
-    "cursor_list": <list of cursors: [username, row, column, idle]>
+    "cursor_list": <list of cursors: (username, row, column, idle)>
 }
 ```
 
@@ -177,3 +164,11 @@ response message. Also returns idle status along with the position.
 ```
 
 
+### User management
+
+#### `login`
+```
+{
+    "username": client username
+}
+```

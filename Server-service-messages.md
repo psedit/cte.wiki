@@ -104,7 +104,7 @@ Sends back the requested file data to the client. Send by the server only.
 Moves the client's cursor to the specified location within the file.
 ```
 {
-    "file_path: <relative path of the file>
+    "file_path": <relative path of the file>
     "row": <cursor position row>,
     "column": <cursor position column>
 }
@@ -115,17 +115,24 @@ Broadcast of the new cursor position of the specified client.
 ```
 {
     "username": <username of moving client>
-    "file_path: <relative path of the file>
+    "file_path": <relative path of the file>
     "row": <cursor position row>,
     "column": <cursor position column>
 }
 ```
 
-#### `cursors-request`
-Requests the cursor list for the specified file.
+#### `cursor-list-request`
+Request for the cursor list for the specified file and the corresponding 
+response message.
 ```
 {
-    "file_path: <relative path of the file>
+    "file_path": <relative path of the file>
+}
+
+```
+#### `cursor-list-response`
+```
+{
     "cursor_list": <list of cursors: [username, row, column]>
 }
 ```

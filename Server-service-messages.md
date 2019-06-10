@@ -51,7 +51,7 @@ such that unused files can be removed from server RAM.
 }
 ```
 
-#### File I/O
+#### File output
 
 #### `file-list-request`
 Messages for requesting a list of the available files in the server (send by 
@@ -96,6 +96,25 @@ Sends back the requested file data to the client. Send by the server only.
     "file_content": <contents of the file>
 }
 ```
+
+### File input
+
+#### `file-delta-something`
+```
+{
+    To be determined
+}
+```
+
+#### `file-save`
+Saves the modifications of the file on the server to disk. 
+```
+{
+    "file_path": <relative path of the file>
+}
+```
+
+
 
 
 ### Cursor movement
@@ -145,3 +164,5 @@ response message.
     To be determined
 }
 ```
+
+

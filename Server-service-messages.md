@@ -18,8 +18,8 @@ The list below details the specific fields of the `content` field for each messa
 
 ### General messages
 
-Sends a message to all listed clients.
 #### `broadcast`
+Sends a message to all listed clients.
 ```
 {
     "address_list": <addresses to broadcast to> 
@@ -35,11 +35,11 @@ Sends a message to all listed clients.
 }
 ```
 
+#### `file-join`
 Tells the server that the specified client joins the file, after which it becomes 
 eligible for `file-content-request` and `cursor-move` messages. Clients are expected 
 to join multiple files, corresponding to which files are opened (in tabs for example) 
 in their editor.
-#### `file-join`
 ```
 {
     "address": <address which joins the file> 
@@ -47,10 +47,10 @@ in their editor.
 }
 ```
 
+#### `file-leave`
 Leaves the file, undoing the `file-join` message.
 Clients should always leave the file when closing the file/tab on the client side, 
 such that unused files can be removed from server RAM.
-#### `file-leave`
 ```
 {
     "address": <address which leaves the file> 
@@ -60,9 +60,9 @@ such that unused files can be removed from server RAM.
 
 #### File I/O
 
+#### `file-list-request`
 Messages for requesting a list of the available files in the server (send by 
 client) and the corresponding response (send by the server). 
-#### `file-list-request`
 ```
 {
     "address": <address of the client which requested the directory tree>
@@ -77,19 +77,19 @@ client) and the corresponding response (send by the server).
 }
 ```
 
+#### `file-list-broadcast`
 Broadcast variant of the above messages. Used by the server when the file 
 list is updated.
-#### `file-list-broadcast`
 ```
 {
     "dir_tree": <directory tree of the server files"
 }
 ```
 
+#### `file-content-request`
 Requests a block of the specified file. If `end` is -1, returns until the last 
 line. Only send this message if the client has joined the file in question using 
 the `file-join` message.
-#### `file-content-request`
 ```
 {
     "file_path": <requested file path>,
@@ -99,8 +99,8 @@ the `file-join` message.
 }
 ```
 
-Sends back the requested file data to the client. Send by the server only.
 #### `file-content-response`
+Sends back the requested file data to the client. Send by the server only.
 ```
 {
     "address": <address to which response is sent>,
@@ -111,8 +111,8 @@ Sends back the requested file data to the client. Send by the server only.
 
 ### Cursor movement
 
-Moves the client's cursor to the specified location within the file.
 #### `cursor-move`
+Moves the client's cursor to the specified location within the file.
 ```
 {
     "address": <address of moving client>
@@ -122,8 +122,8 @@ Moves the client's cursor to the specified location within the file.
 }
 ```
 
-Broadcast of the new cursor position of the specified client.
 #### `cursor-move-broadcast`
+Broadcast of the new cursor position of the specified client.
 ```
 {
     "address": <address of moving client>

@@ -18,16 +18,9 @@ The list below details the specific fields of the `content` field for each messa
 
 ### General messages
 
-#### `broadcast`
-Sends a message to all listed clients.
-```
-{
-    "address_list": <addresses to broadcast to> 
-    "msg": <payload message>
-}
-```
-
 #### `net-send`
+Sends a message to all listed clients. All response messages are send via this message type,
+which is why response messages do not contain an `address` field.
 ```
 {
     "address_list": <address(es) to which response is sent>,
@@ -102,7 +95,6 @@ the `file-join` message.
 Sends back the requested file data to the client. Send by the server only.
 ```
 {
-    "address": <address to which response is sent>,
     "file_content": <contents of the file>
 }
 ```

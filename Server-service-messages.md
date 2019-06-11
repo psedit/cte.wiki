@@ -186,12 +186,62 @@ Request for the cursor list for the specified file and the corresponding respons
 
 ### File locks
 
-#### `file-request-lock`
+#### `file-lock-request`
 ```
 {
-    To be determined
+    "file_path": <path of file in which the lock is requested>,
+    "start": <starting line of the block>
+    "length": <length of the block, -1 means until the last line>
 }
 ```
+
+#### `file-lock-response`
+```
+{
+    "file_path": <path of the file in which the lock is given>
+    "success": <boolean which signals whether the lock was accepted>
+    "block_id": <id string of the locked block, empty if unsuccessful>
+}
+```
+
+#### `file-unlock-request`
+```
+{
+    "file_path": <path of file in which the lock is requested>,
+    "start": <starting line of the block>
+    "length": <length of the block, -1 means until the last line>
+    "block_id": <id string of the locked block which is to be unlocked>
+}
+```
+
+#### `file-lock-change-broadcast`
+```
+{
+    "username": <username of client who created the block>,
+    "block_id": <id string of the block which is to be removed
+    "is_locked": <when true,a lock is created, when false, a lock is removed>, 
+    "file_path": <path of file in which the lock is requested>,
+    "start": <starting line of the block>
+    "length": <length of the block, -1 means until the last line>
+}
+```
+
+#### `file-lock-list-request` 
+```
+{
+    "file_path": <path of the file to request the lock list for>
+}
+```
+
+#### `file-lock-list-response` 
+```
+{
+    "file_path": <path of the file which contains the locks>
+    "lock_list": <list of the locks in the file: (username, block_id, start, length)>
+}
+```
+
+
 
 
 ### User management

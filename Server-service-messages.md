@@ -1,4 +1,4 @@
-The CTE server employs various macroservices for functions like file i/o, client management, etc. These services communicate communicate by way of messages through the MessageBus service.
+The CTE server employs various macroservices for functions like file i/o, client management, etc. These services communicate by way of messages through the MessageBus service.
 
 Most of these messages will be send from and to the connected clients, which will be expected to communicate via this system.
 

@@ -200,7 +200,7 @@ Request for the cursor list for the specified file and the corresponding respons
 {
     "file_path": <path of the file in which the lock is given>
     "success": <boolean which signals whether the lock was accepted>
-    "block_id": <id string of the locked block, empty if unsuccessful>
+    "lock_id": <id string of the locked block, empty if unsuccessful>
 }
 ```
 
@@ -210,7 +210,7 @@ Request for the cursor list for the specified file and the corresponding respons
     "file_path": <path of file in which the lock is requested>,
     "start": <starting line of the block>
     "length": <length of the block, -1 means until the last line>
-    "block_id": <id string of the locked block which is to be unlocked>
+    "lock_id": <id string of the locked block which is to be unlocked>
 }
 ```
 
@@ -218,7 +218,7 @@ Request for the cursor list for the specified file and the corresponding respons
 ```
 {
     "username": <username of client who created the block>,
-    "block_id": <id string of the block which is to be removed
+    "lock_id": <id string of the block which is to be removed
     "is_locked": <when true,a lock is created, when false, a lock is removed>, 
     "file_path": <path of file in which the lock is requested>,
     "start": <starting line of the block>

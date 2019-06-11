@@ -16,7 +16,7 @@ connector.addEventListener('open', () => {...})
 In or after this event you can listen to or send messages.
 * If you want to constantly listen to a specific message type:
 ```javascript
-connector.listenToMsg('file-content-response', (content) => { ... })
+connector.listenToMsg('message-type', (content) => { ... })
 ```
 * If you want to constantly listen to a all messages:
 ```javascript
@@ -33,9 +33,18 @@ connector.removeEventListener('message', doStuff)
 connector.request(
   'message-type-request',
   'message-type-response',
-  {payload}).then((response) => {
+  {payload}
+).then((response) => {
     ...
   })
+```
+
+* If you want to send a message:
+```javascript
+connector.send(
+  'file-content-request',
+  {payload}
+)
 ```
 # JSdoc
 

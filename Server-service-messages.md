@@ -249,6 +249,14 @@ Request for the cursor list for the specified file and the corresponding respons
 #### `login`
 ```
 {
-    "username": client username
+    "username": <client username>
+}
+```
+
+#### `login-response`
+```
+{
+    "succeed": <True/False>
+    "error": <optional error message>
 }
 ```

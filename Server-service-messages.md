@@ -208,8 +208,6 @@ Request for the cursor list for the specified file and the corresponding respons
 ```
 {
     "file_path": <path of file in which the lock is requested>,
-    "start": <starting line of the block>
-    "length": <length of the block, -1 means until the last line>
     "lock_id": <id string of the locked block which is to be unlocked>
 }
 ```

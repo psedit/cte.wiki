@@ -213,6 +213,7 @@ Request for the cursor list for the specified file and the corresponding respons
 ```
 
 #### `file-lock-change-broadcast`
+Forwards lock changes to the clients, where `is_locked` is True when the lock is added, and False when it it removed. When `is_locked` is False, you can ignore `length` and `start`.
 ```
 {
     "username": <username of client who created the block>,

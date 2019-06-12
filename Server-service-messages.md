@@ -32,6 +32,24 @@ Sends a message to all listed clients. All response and broadcast messages are s
 }
 ```
 
+### Client stuff
+
+#### `client-list-request`
+```
+{
+    None
+}
+```
+
+#### `client-list-request`
+```
+{
+    "client_list": <list of connected client adresses>
+}
+```
+
+### File General
+
 #### `file-join`
 Tells the server that the specified client joins the file, after which it becomes eligible for `file-content-request` and `cursor-move` messages. Clients are expected to join multiple files, corresponding to which files are opened (in tabs for example) in their editor.
 ```
@@ -48,8 +66,6 @@ Leaves the file, undoing the `file-join` message. Clients should always leave th
     "force_exit": <flag to allow losing unsaved changes>
 }
 ```
-
-### File General
 
 #### `file-list-request`
 Messages for requesting a list of the available files in the server (send by client) and the corresponding response (send by the server). 

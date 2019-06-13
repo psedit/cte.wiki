@@ -48,6 +48,13 @@ Sends a message to all listed clients. All response and broadcast messages are s
 }
 ```
 
+#### `client-disconnect`
+```
+{
+    "address": <address of disconnected client>
+}
+```
+
 ### File General
 
 #### `file-join`

@@ -268,7 +268,7 @@ Forwards lock changes to the clients, where `is_locked` is True when the lock is
 
 ### User management
 
-#### `login`
+#### `login-request`
 ```
 {
     "username": <client username>
@@ -279,6 +279,6 @@ Forwards lock changes to the clients, where `is_locked` is True when the lock is
 ```
 {
     "succeed": <True/False>
-    "error": <optional error message>
+    "new_username": <updated client username>
 }
 ```

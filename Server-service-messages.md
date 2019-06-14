@@ -32,6 +32,15 @@ Sends a message to all listed clients. All response and broadcast messages are s
 }
 ```
 
+#### `error-response`
+A message send directly to the clients of which the server has encountered a error during processing their request message. The `message` field contains the full description, and error codes can be used whenever further action is required from the client.
+```
+{
+    "message": <error-specific message>,
+    "error_code": <int which signals the error type>
+}
+```
+
 ### Client stuff
 
 #### `client-list-request`

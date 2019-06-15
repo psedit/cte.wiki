@@ -109,9 +109,7 @@ Broadcast variant of the above messages. Used by the server when the file list i
 Requests a block of the specified file. If `length` is -1, returns until the last line. Only send this message if the client has joined the file in question using the `file-join` message.
 ```
 {
-    "file_path": <requested file path>,
-    "start": <first requested row>,
-    "length": <requested block length>
+    "file_path": <requested file path>
 }
 ```
 
@@ -119,7 +117,8 @@ Requests a block of the specified file. If `length` is -1, returns until the las
 Sends back the requested file data to the client. Send by the server only.
 ```
 {
-    "file_content": <contents of the file>
+    "piece_table": [[uuid, block_id, start, length], ...]
+    "block_list": [[block_id, is_open (bool), [lijst van strings (regels)]], ...]
 }
 ```
 

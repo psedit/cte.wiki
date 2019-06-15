@@ -118,7 +118,7 @@ Sends back the requested file data to the client. Send by the server only.
 ```
 {
     "piece_table": [[uuid, block_id, start, length], ...]
-    "block_list": [[block_id, is_open (bool), [lijst van strings (regels)]], ...]
+    "block_list": [[block_id, is_locked (bool), [lijst van strings (regels)]], ...]
 }
 ```
 
@@ -223,8 +223,9 @@ Request for the cursor list for the specified file and the corresponding respons
 ```
 {
     "file_path": <path of file in which the lock is requested>,
-    "start": <starting line of the block>
-    "length": <length of the block, -1 means until the last line>
+    "piece_uuid": <uuid of the piece in which to add the lock>
+    "offset": <offset from piece start>
+    "length": <length of the lock>
 }
 ```
 
@@ -245,16 +246,13 @@ Request for the cursor list for the specified file and the corresponding respons
 }
 ```
 
-#### `file-lock-change-broadcast`
-Forwards lock changes to the clients, where `is_locked` is True when the lock is added, and False when it it removed. When `is_locked` is False, you can ignore `length` and `start`.
+#### `file-piece-table-change-broadcast`
+Forwards table changes, thus lock updates, to the clients. Resends the complete table. `changed_block` further describes the change within the table, where `is_locked` is True when the lock is added, and False when it is removed. When `is_locked` is False, you can ignore the `lines` field.
 ```
 {
-    "username": <username of client who created the block>,
-    "lock_id": <id string of the block which is to be removed
-    "is_locked": <when true,a lock is created, when false, a lock is removed>, 
-    "file_path": <path of file in which the lock is requested>,
-    "start": <starting line of the block>
-    "length": <length of the block, -1 means until the last line>
+    "file_path": file_path,
+    "piece_table": [[uuid, block_id, start, length], ...],
+    "changed_block": [block_id, is_locked (bool), [lines]]
 }
 ```
 
@@ -269,7 +267,7 @@ Forwards lock changes to the clients, where `is_locked` is True when the lock is
 ```
 {
     "file_path": <path of the file which contains the locks>
-    "lock_list": <list of the locks in the file: (username, block_id, start, length)>
+    "lock_list": <list of the locks in the file: [[username, lock_uuid], ...]>
 }
 ```
 

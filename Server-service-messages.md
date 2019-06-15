@@ -185,7 +185,8 @@ Moves the client's cursor to the specified location within the file.
 ```
 {
     "file_path": <relative path of the file>,
-    "row": <cursor position row>,
+    "piece_id": <id of the piece containing the cursor>,
+    "offset": <cursor position offset in rows from the start of the containing piece>,
     "column": <cursor position column>
 }
 ```
@@ -196,7 +197,8 @@ Broadcast of the new cursor position of the specified client.
 {
     "username": <username of moving client>,
     "file_path": <relative path of the file>,
-    "row": <cursor position row>,
+    "piece_id": <id of the piece containing the cursor>,
+    "offset": <cursor position offset in rows from the start of the containing piece>,
     "column": <cursor position column>
 }
 ```

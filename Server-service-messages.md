@@ -144,10 +144,24 @@ Changes the name of a given file.
 
 ### File input
 
-#### `file-delta-something`
+#### `file-delta`
 ```
 {
-    To be determined
+    "file_path": <relative path of the file>
+    "piece_uuid": <uuid of the piece in which content has changed>
+    "offset": <line-based relative offset in the specified piece>
+    "content": <replacement data for selected row in specified piece>
+}
+```
+
+#### `file-delta-broadcast`
+```
+{
+    "username": <username of editing client>
+    "file_path": <relative path of the file>
+    "piece_uuid": <uuid of the piece in which content has changed>
+    "offset": <line-based relative offset in the specified piece>
+    "content": <replacement data for selected row in specified piece>
 }
 ```
 

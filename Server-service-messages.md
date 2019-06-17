@@ -149,7 +149,6 @@ Changes the name of a given file.
 {
     "file_path": <relative path of the file>
     "piece_uuid": <uuid of the piece in which content has changed>
-    "offset": <line-based relative offset in the specified piece>
     "content": <replacement data for selected row in specified piece>
 }
 ```
@@ -160,7 +159,6 @@ Changes the name of a given file.
     "username": <username of editing client>
     "file_path": <relative path of the file>
     "piece_uuid": <uuid of the piece in which content has changed>
-    "offset": <line-based relative offset in the specified piece>
     "content": <replacement data for selected row in specified piece>
 }
 ```

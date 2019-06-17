@@ -117,7 +117,7 @@ Requests a block of the specified file. If `length` is -1, returns until the las
 Sends back the requested file data to the client. Send by the server only.
 ```
 {
-    "piece_table": [[uuid, block_id, start, length], ...]
+    "piece_table": [[uuid, block_id, start, length, username], ...]
     "block_list": [[block_id, is_locked (bool), [lijst van strings (regels)]], ...]
 }
 ```
@@ -263,7 +263,7 @@ Forwards table changes, thus lock updates, to the clients. Resends the complete 
 ```
 {
     "file_path": file_path,
-    "piece_table": [[uuid, block_id, start, length], ...],
+    "piece_table": [[uuid, block_id, start, length, username], ...],
     "changed_block": [block_id, is_locked (bool), [lines]]
 }
 ```

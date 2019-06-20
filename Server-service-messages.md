@@ -223,7 +223,7 @@ Request for the cursor list for the specified file and the corresponding respons
 #### `cursor-list-response`
 ```
 {
-    "cursor_list": <list of cursors: [username, row, column, idle]>
+    "cursor_list": <list of cursors: [username, piece_id, offset, column, idle]>
 }
 ```
 

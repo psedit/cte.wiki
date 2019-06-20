@@ -83,6 +83,14 @@ Leaves the file, undoing the `file-join` message. Clients should always leave th
 }
 ```
 
+#### `file-leave-broadcast`
+```
+{
+    "file_path": <file which is left>,
+    "username": <user which left>
+}
+```
+
 #### `file-list-request`
 Messages for requesting a list of the available files in the server (send by client) and the corresponding response (send by the server). 
 ```

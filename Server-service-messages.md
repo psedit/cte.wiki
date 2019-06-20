@@ -242,9 +242,8 @@ Request for the cursor list for the specified file and the corresponding respons
 #### `file-lock-response`
 ```
 {
-    "file_path": <path of the file in which the lock is given>
+    "file_path": <path of the file in which the lock is given>,
     "success": <boolean which signals whether the lock was accepted>
-    "lock_id": <id string of the locked block, empty if unsuccessful>
 }
 ```
 

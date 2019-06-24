@@ -256,12 +256,12 @@ Request for the cursor list for the specified file and the corresponding respons
 ```
 
 #### `file-piece-table-change-broadcast`
-Forwards table changes, thus lock updates, to the clients. Resends the complete table. `changed_blocks` further describes the change within the table, where `is_locked` is True when the lock is added, and False when it is removed. When `is_locked` is False, you can ignore the `lines` field.
+Forwards table changes, thus lock updates, to the clients. Resends the complete table. `changed_blocks` further describes the change within the table, where `is_removed` is False when the lock is added or not removed, and True when it is removed. When `is_locked` is False, you can ignore the `lines` field.
 ```
 {
     "file_path": file_path,
     "piece_table": [[uuid, block_id, start, length, username], ...],
-    "changed_blocks": [[block_id, is_locked (bool), [lines]], ... ]
+    "changed_blocks": [[block_id, is_removed (bool), [lines]], ... ]
 }
 ```
 

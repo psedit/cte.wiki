@@ -1,8 +1,11 @@
 # Client
-TBD
+The client merely receives and reports any errors the server has sent.
+Whenever the client itself detects an error, it may or may not be get caught and handled.
+Currently, we assume this will never happen.
 
 # Server
 Whenever an error occurs, the server sends an error response to the client with type `error-response`.
+Currently, only the filesystem service can detect and report errors to the client.
 
 ## Filesystem service
 

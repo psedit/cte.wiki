@@ -1,5 +1,5 @@
 * [[Home|home]]
-* User Guide
+* [[User Guide|User Guide]]
   * [[Installation|Installation Guide]]
 * Developer Documentation
   * Client-Server Connection

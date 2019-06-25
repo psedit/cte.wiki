@@ -10,5 +10,6 @@
     * [[Websocket API|Client websocket "Connector" api doc]] 
   * Server
     * [[Pyro & Services breakdown|]]
+    * [[The Filesystem Service|The Filesystem Service]]
     * [[File Structure - Piece Table|File content structures]]
 * [[Motivation & Limitations|Motivation and Limitations]]

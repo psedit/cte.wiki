@@ -1,6 +1,7 @@
 * [[Home|home]]
 * [[User Guide|User Guide]]
   * [[Installation|Installation Guide]]
+  * [[Feature List|Feature List]]
 * Developer Documentation
   * Client-Server Connection
     * [[Server-Client Messages|Server service messages]]
@@ -10,4 +11,4 @@
   * Server
     * [[Pyro & Services breakdown|]]
     * [[File Structure - Piece Table|File content structures]]
-* Motivation & Limitations
+* [[Motivation & Limitations|Motivation and Limitations]]

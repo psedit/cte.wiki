@@ -2,7 +2,7 @@
 * [[User Guide|User Guide]]
   * [[Installation|Installation Guide]]
   * [[Feature List|Feature List]]
-* Developer Documentation
+* [[Developer Documentation|Developer Documentation]]
   * Client-Server Connection
     * [[Server-Client Messages|Server service messages]]
     * [[Error Codes|Error codes]]

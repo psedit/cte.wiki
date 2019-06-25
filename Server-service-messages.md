@@ -114,7 +114,7 @@ Broadcast variant of the above messages. Used by the server when the file list i
 ```
 
 #### `file-content-request`
-Requests a block of the specified file. If `length` is -1, returns until the last line. Only send this message if the client has joined the file in question using the `file-join` message.
+Requests the piece table of the specified file. Only send this message if the client has joined the file in question using the `file-join` message.
 ```
 {
     "file_path": <requested file path>
@@ -122,7 +122,7 @@ Requests a block of the specified file. If `length` is -1, returns until the las
 ```
 
 #### `file-content-response`
-Sends back the requested file data to the client. Send by the server only.
+Sends back the requested file data to the client. Send by the server only. It contains the complete piece table, as well as a list of blocks to which the piece table refers.
 ```
 {
     "piece_table": [[uuid, block_id, start, length, username], ...]
@@ -178,15 +178,8 @@ Tell clients whether a file is saved
 }
 ```
 
-#### `file-client-make-idle`
-Makes client in the specified file idle. Idle status is removed when the client sends a cursor move request or delta.
-```
-{
-    "file_path": <relative path of the file>
-}
-```
-
 #### `file-project-request`
+Request the complete working directory currently present on the server.
 ```
 {  
 }
@@ -243,13 +236,15 @@ Request for the cursor list for the specified file and the corresponding respons
 #### `cursor-list-response`
 ```
 {
-    "cursor_list": <list of cursors: [username, piece_id, offset, column, idle]>
+    "cursor_list": <list of cursors: [username, piece_id, offset, column]>
 }
 ```
 
 ### File locks
 
 #### `file-lock-request`
+Request a lock starting in the specified piece with offset `offset` and with length `length`.
+If successful, a table change broadcast message is send (see below).
 ```
 {
     "file_path": <path of file in which the lock is requested>,
@@ -268,6 +263,7 @@ Request for the cursor list for the specified file and the corresponding respons
 ```
 
 #### `file-unlock-request`
+Request to unlock the specified lock.
 ```
 {
     "file_path": <path of file in which the lock is requested>,
@@ -276,6 +272,7 @@ Request for the cursor list for the specified file and the corresponding respons
 ```
 
 #### `file-lock-insert-request`
+Request a lock after the specified piece, in order to make it possible to insert new locks between existing locks, or at the start/end of the file. To specify the start of the file, make `piece_uuid` equal "".
 ```
 {
     "file_path": <path of file in which the lock is requested>,
@@ -314,6 +311,7 @@ Forwards table changes, thus lock updates, to the clients. Resends the complete 
 ### User management
 
 #### `login-request`
+Login to the server. This registers the client's username, but only if it is not already in use. The actual username `new_username` is returned in `login-response` and should always be used by the client in order for the server its messages.  
 ```
 {
     "username": <client username>

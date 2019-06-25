@@ -11,5 +11,6 @@
   * Server
     * [[Pyro & Services breakdown|]]
     * [[The Filesystem Service|The Filesystem Service]]
+    * [[The Websocket Service|The Websocket Service]]
     * [[File Structure - Piece Table|File content structures]]
 * [[Motivation & Limitations|Motivation and Limitations]]

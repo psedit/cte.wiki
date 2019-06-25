@@ -1,4 +1,10 @@
-# Filesystem service
+# Client
+TBD
+
+# Server
+Whenever an error occurs, the server sends an error response to the client with type `error-response`.
+
+## Filesystem service
 
 |name|code|description|
 |-----|-----|-----|

@@ -1,4 +1,5 @@
-Thank you for using our editor. In order to get started quickly, you need to follow these steps:
+## Setup
+In order to get started quickly, you need to follow these steps:
 * Download the [source code](https://github.com/psedit/cte/archive/develop.zip)
 * Setup client:
   * Install npm:
@@ -13,14 +14,14 @@ Thank you for using our editor. In order to get started quickly, you need to fol
     * If you had to install python3.7: `python3.7 -m pip install _pkg_name_`
   * Start docker - _Futher instructions to be added_
 
-# Building and running
-## Client
+## Building and running
+### Client
 ```
 cd src/client
 npm install
 npm run build
 ```
-## Server
+### Server
 ```
 cd cte/src/server/services
 ./start

@@ -15,4 +15,4 @@ The following pages describe the communication protocol between the client and t
 - [[Message protocol|Server service messages]]
 
 ## Motivation & Limitations
-In this section we will discuss our design choices and the limitations of our project. Interested users can begin on [[the main page|Motivation and Limitations]]
+In this section we will discuss our design choices and the limitations of our project. Interested users can begin on [[the main page|Motivation and Limitations]].

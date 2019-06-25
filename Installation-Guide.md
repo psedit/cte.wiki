@@ -26,4 +26,4 @@ npm run build
 cd cte/src/server/services
 ./start
 ```
-The server will start the filesystem in `cte/src/server/services/file_root`
+The server will start the filesystem in `cte/src/server/file_root`

@@ -1,4 +1,3 @@
-# User Guide
 These pages are intended to provide support for users of the collaborative editor. If more information is necessary, please contact one of the project administrators.
  
 The application consists of two parts, the _editor component_ which all users will run on their own computer, and the _server component_, which one user will run on their computer or dedicated server. Clients must connect to the address of the server to be able to edit the files, which will be present on the computer running the server component, together.

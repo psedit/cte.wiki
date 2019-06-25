@@ -1,3 +1,5 @@
+This page gives an overview of using the Connector API in the client. This page is intended for developers only.
+
 # Use and examples
 First, import Connector:
 ```javascript

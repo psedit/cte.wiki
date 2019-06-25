@@ -202,6 +202,7 @@ Makes client in the specified file idle. Idle status is removed when the client 
 #### `file-folder-upload`
 ```
 {
+    "file_path": <path to which folder should be uploaded>
     "data": <base64 encoded string with binary data of project as tar file>
 }
 ```

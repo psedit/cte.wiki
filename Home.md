@@ -8,7 +8,7 @@ See [[these instructions|Installation Guide]] for more details.
 # Programmer's Reference Guide
 
 ## Client
-- [[Generated documentation|Client websocket "Connector" api doc]]
+- [[Websocket API|Client websocket "Connector" api doc]]
 ## Server
 - [[Error handling|Error codes]]
 - [[Message protocol|Server service messages]]

@@ -186,6 +186,19 @@ Makes client in the specified file idle. Idle status is removed when the client 
 }
 ```
 
+#### `file-project-request`
+```
+{  
+}
+```
+
+#### `file-project-response`
+```
+{
+    "data": <base64 encoded string with binary data of project as tar file>
+}
+```
+
 
 ### Cursor movement
 

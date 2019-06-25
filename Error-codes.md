@@ -18,3 +18,4 @@ Currently, only the filesystem service can detect and report errors to the clien
 |ERROR_FILE_ILLEGAL_BLOCK|5|Invalid range in specified piece identifier|
 |ERROR_NOT_LOCKED|6|The specified piece is read-only because the associated lock is not owned by this client|
 |ERROR_ILLEGAL_PIECE_ID|7|Invalid piece identifier|
+|ERROR_FILE_NOT_SAVED|8|The file the client is trying to leave is not saved

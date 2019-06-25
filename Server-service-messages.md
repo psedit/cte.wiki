@@ -255,6 +255,14 @@ Request for the cursor list for the specified file and the corresponding respons
 }
 ```
 
+#### `file-lock-insert-request`
+```
+{
+    "file_path": <path of file in which the lock is requested>,
+    "piece_uuid": <uuid of the piece in which to add the lock>
+}
+```
+
 #### `file-piece-table-change-broadcast`
 Forwards table changes, thus lock updates, to the clients. Resends the complete table. `changed_blocks` further describes the change within the table, where `is_removed` is False when the lock is added or not removed, and True when it is removed. When `is_locked` is False, you can ignore the `lines` field.
 ```

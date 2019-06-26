@@ -12,4 +12,4 @@ Currently, you need to build the client yourself, which can be done easily using
 
 ## The Server
 
-The server is build in python 3.7, which should run on most platforms, although only Linux is actively tested. Once again, see [[here|Installation Guide]] for more information.
+The server is build in python 3.7 and runs with [docker](https://www.docker.com/), which should run on most platforms, although only Linux is actively tested. Once again, see [[here|Installation Guide]] for more information.

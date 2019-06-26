@@ -1,7 +1,9 @@
 * [[Home|home]]
 * [[User Guide|User Guide]]
-  * [[Installation|Installation Guide]]
   * [[Feature List|Feature List]]
+  * [[Installation|Installation Guide]]
+  * [[Navigating the Editor Menu|Navigating the Editor Menu]]
+  * [[Locking and Editing|Locking and Editing]]
 * [[Developer Documentation|Developer Documentation]]
   * Client-Server Connection
     * [[Server-Client Messages|Server-Client messages]]

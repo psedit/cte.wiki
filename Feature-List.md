@@ -1,3 +1,5 @@
+A short feature list of both components of the application.
+
 ## Editor Client
 * Edit the same file together with others
 * See other users' cursor locations in real time

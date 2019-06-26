@@ -1,5 +1,5 @@
 ## Locking versus consensus algorithms
 _todo_
 
-## Service bases server architecture
+## Service based server architecture
 _todo_

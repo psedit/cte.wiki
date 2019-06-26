@@ -175,7 +175,7 @@ Tell clients whether a file is saved
 ```
 {
     "file_path": <relative path of the file>,
-    "saved": <boolean which states whether the file is saved>
+    "username": <username of the client who saved the file>
 }
 ```
 

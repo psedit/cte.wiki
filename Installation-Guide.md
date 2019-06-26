@@ -9,6 +9,7 @@ In order to get started quickly, you need to follow these steps:
   * The executable program can be found in  the `build` folder
 * Setup server:
   * Install [Docker](https://docker.com)
+  * Go to the `src/server` directory.
   * Build the Docker image using `docker build -t teamcode .`
       * (the image will probably be uploaded to docker repos at some point, but don't quote us on that)
 

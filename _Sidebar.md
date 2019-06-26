@@ -11,7 +11,7 @@
   * Client
     * [[Websocket API|Client websocket "Connector" api doc]] 
   * Server
-    * [[Pyro & Services breakdown|]]
+    * [[Pyro and Services breakdown|]]
     * [[The Filesystem Service|The Filesystem Service]]
     * [[The Websocket Service|The Websocket Service]]
     * [[File Structure - Piece Table|File content structures]]

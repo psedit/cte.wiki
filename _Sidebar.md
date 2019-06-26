@@ -4,7 +4,7 @@
   * [[Feature List|Feature List]]
 * [[Developer Documentation|Developer Documentation]]
   * Client-Server Connection
-    * [[Server-Client Messages|Server service messages]]
+    * [[Server-Client Messages|Server-Client messages]]
     * [[Error Codes|Error codes]]
   * Client
     * [[Websocket API|Client websocket "Connector" api doc]] 

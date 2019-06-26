@@ -95,6 +95,7 @@ Leaves the file, undoing the `file-join` message. Clients should always leave th
 Messages for requesting a list of the available files in the server (send by client) and the corresponding response (send by the server). 
 ```
 {
+    None
 }
 ```
 

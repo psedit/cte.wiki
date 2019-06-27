@@ -12,7 +12,7 @@ For more information for developers, see [[the programmers guide|Developer Docum
 
 The following pages describe the communication protocol between the client and the server:
 - [[Error handling|Error codes]]
-- [[Message protocol|Server-Client messages]]  fff
+- [[Message protocol|Server-Client messages]]
 
 Information about the tests implemented to check Client and Server functionality and instructions for running them can be found [[here|Testing]].
 

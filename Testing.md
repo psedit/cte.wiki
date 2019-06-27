@@ -4,33 +4,33 @@ _TBD_
 npm packages can be tested automatically. Refer to the particular documentation for more details.
 
 # Server
-The whole server can be built and run as a docker image, easing deploying and testing the server architecture.
-See the following sections for detailed testing and a short description of multiple server components.
-## Running automatic tests
-The server mainly uses the `pytest` framework to run its tests. Additionally, some tests are provided which run stand-alone and test the server by connecting to it as a websocket client.
+The whole server can be built and run as a docker image, easing deploying and testing the server architecture. In this section, we'll describe the way the server employs testing strategies and outline why we chose particular ways of testing.
 
-To run all of these tests, the Docker image (as built using the instructions in the [[installation guide|Installation Guide]]) can be used. The tests require some sample files in the file root,however, so some prep needs to be done. The process is shown below.
+### Server tests: an overview
+#### The need for testing
+As we were developing TeamCode, we noticed an increasing need to test features before they were merged into our develop branch. Having to push a quick fix commit after the merge because we forgot something small definitely occurred a few too many times.
+
+#### Testing frameworks: self-written, `pytest`
+To improve the situation, we started writing some Python scripts that connected to the server over the websocket connection and verified that some common messages returned the values we expected.
+
+As time went on, we also wrote tests using the `pytest` framework, which greatly simplified boilerplate testing code and could also generate neat reports.
+
+#### Code coverage
+We used the `coverage.py` framework to measure code coverage, which was integrated into `pytest` using the `pytest-cov` plugin. At the end of the project, we ended up covering about 85 percent of our codebase. This testing could definitely be improved, as not all edge cases are considered even when all of the code is run, but we're pretty happy with the coverage overall.
+
+<!-- TODO: maybe something about what's missing from the code coverage? -->
+
+#### Linting and type-based verification
+
+Aside from these formal tests, our Python code uses Python 3 type annotations, and we run the `mypy` type checker for type-based code checking. Additionally, we use the `flake8` Python style checker to test for PEP8 compliance.
+
+## Running automatic tests
+To run all of these tests, the Docker image (as built using the instructions in the [[installation guide|Installation Guide]]) can be used. The tests require some sample files in the file root, however, so some prep needs to be done. The process is shown below.
 ```bash
 cd /path/to/cte/
 mkdir -p src/server/file_root/tmp
 touch src/server/file_root/{kaas_is_dood,test}.txt
 docker build -t psedit . && docker run --mount src=$PWD/src/server/file_root,dst=/file_root,type=bind -it psedit test
 ```
-## Websocket-based testing
-The websocket server can be tested manually by opening two terminals.
-In the first terminal, go to `src/server/services` and type `python3 ws_server.py`.
-You can send JSON messages directly in the second terminal using `wscat -c 127.0.0.1:12345`.
-You can install `wscat` using `npm install wscat`
 
-## Intra-service tests
-All services can be tested manually or with the code coverage tests (see above for code coverage).
-
-When starting services, a particular order needs to be followed. Firstly, the Pyro nameserver must be started, using `pyro4-ns` or `python3 -m Pyro4.naming.` Then, the individual services can be started, starting with the logger and message bus and continuing with other services.
-
-To start a particular service, `python3 -m services service_name` can be used. The service name, in this context, is simply the service's filename, without the `.py` extension.
-
-It is, however, much simpler to simply start the entire server using the launcher script. Simply run `./launcher.sh start`, and Pyro's nameserver and the services will be automatically started.
-
-## Websocket and Filesystem
-A bunch of test scripts is provided in `src/server/test` to test various services. The current total code coverage is 85%.
-Most file I/O operations and multiple lock requests are tested as well as error handling with core components like the locking mechanism and piece_table.
+At the end of the tests, the coverage checker should comment on the amount of coverage the tests have. Additionally, the output should contain a `pytest` report, showing the results of running the `pytest` tests.

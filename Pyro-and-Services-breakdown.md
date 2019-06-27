@@ -26,7 +26,7 @@ This class includes the following functions for message sending:
 
 
 ## Message bus
-The `MessageBus` service is a special service responsible for relaying messages between other services. For more information on its implementation, see [[this|Message Bus]] page.
+The `MessageBus` service is a special service responsible for relaying messages between other services. For more information on its implementation, see [[this page|Message Bus]].
 
 ## Message handling
 

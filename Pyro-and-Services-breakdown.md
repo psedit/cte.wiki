@@ -13,10 +13,10 @@ class Filesystem(Service):
 Although most Pyro functionality is abstracted to the `Service` class, which we describe in the next section.
 
 ## The Service class
-The `Service` class provides the basic functionality for communication, and therefore all services inherit it as a parent class. 
+The `Service` class provides the basic functionality for communication, and therefore all services must inherit it as a parent class. 
 
 ## Message handling
-[[this section|Server Client messages]]
+ [[this section|Server Client messages]]
 
 ## An overview of the services
 Currently, the services include:

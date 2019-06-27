@@ -2,6 +2,9 @@ The editor consists of three components: the toolbar, the sidebar and the editor
 This section is dedicated to briefly explaining these components.
 
 # Toolbar
+
+[[toolbar.png]]
+
 The toolbar exists of a settings button which opens a menu, allowing the user to switch to another server and to set the local workspace. These settings can be changed at any time and they are saved in a local file in an invisible folder on the home directory (namely in home/.TeamCode-settings).
 
 ## Server connection
@@ -16,6 +19,9 @@ The sidebar is located on the left of the client. The sidebar keeps track of the
 [[images/Sidebar.png]]
 
 ## Directory navigation
+
+[[file navigation.png]]
+
 Shows the path to directory in which you are currently working. Has a 'back' and 'home' button (returns to './').
 
 ## Add file

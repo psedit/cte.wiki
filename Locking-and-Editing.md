@@ -9,6 +9,8 @@ To claim a lock:
 * Release your mouse-button
 If you succeed in claiming the lock the area will be highlighted, and you can type within it.
 
+[[images/Lock.png]]
+
 ### Lock extensions
 Every user can make multiple locks within a single file.
 To extend your current lock, claim a new lock directly adjacent to the lock you wish to extend. Both locks will automatically be merged into one larger lock.

@@ -1,10 +1,21 @@
 ## Pyro
 The server makes use of service architecture build upon Pyro4. For more information, see [Pyro4's website](https://pythonhosted.org/Pyro4/).
 
-Pyro allows function calls to be made between separate python processes.
+Pyro allows function calls to be made between separate python processes. We mainly use Pyro to forward messages from the websocket, which receives them from the connected clients, to a collection of services running on the server. These services are designed to handle a specific sub-collection of tasks, e.g. the filesystem service which handles all file operations.
+
+Pyro uses decorators to declare its visibility to other processes:
+```
+@Pyro4.expose
+@Pyro4.behavior(instance_mode="single")
+class Filesystem(Service):
+    ...
+```
+Although most Pyro functionality is abstracted to the `Service` class, which we describe in the next section.
+
+
 
 ## The Service class
-The service class provides the basic functionality
+The `Service` class provides the basic functionality for communication, and therefore all services inherit it as a parent class.
 
 Currently, the services are:
 * [[Websocket|The Websocket Service]] - This services is the connection of the server with the clients. It forwards messages from both directions to the corresponding receivers. 

@@ -14,9 +14,10 @@ When clicking on the server connection option, you see a box where you can enter
 This allows you to select the folder in which you want to download a project. You will not be able to download a project if you do not have a workspace selected. The location of your workspace will be saved in settings.
 
 # Sidebar
-The sidebar is located on the left of the client. The sidebar keeps track of the directory in which you are working.
 
 [[images/Sidebar.png]]
+
+The sidebar is located on the left of the client. The sidebar keeps track of the directory in which you are working.
 
 ## Directory navigation
 
@@ -25,13 +26,33 @@ The sidebar is located on the left of the client. The sidebar keeps track of the
 Shows the path to directory in which you are currently working. Has a 'back' and 'home' button (returns to './').
 
 ## Add file
+
+[[images/add_file.png]]
+
 adds a new file.
 
 ## Save
+
+[[images/save.png]]
+
 Saves the version of the file you are viewing to the server.
 
 ## Download project
+
+[[images/download_project.png]]
+
 Downloads the whole project (all files) to your local workspace. You must have set a local workspace (see Local workspace).
 
 ## Upload file/directory
+
+[[images/upload_file.png]]
+[[images/upload_dir.png]]
+
 Uploads a file/directory to the server. Uploads in the directory 
+
+## Right-click menu
+
+[[images/contextmenu.png]]
+
+Allows you to download, rename, relocate and remove the file. 
+

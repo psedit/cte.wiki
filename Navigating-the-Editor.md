@@ -5,4 +5,25 @@ This section is dedicated to briefly explaining these components.
 The toolbar exists of a settings button which opens a menu, allowing the user to switch to another server and to set the local workspace. These settings can be changed at any time and they are saved in a local file in an invisible folder on the home directory (namely in home/.TeamCode-settings).
 
 ## Server connection
-When clicking on the server connection option, you see a box where 
+When clicking on the server connection option, you see a box where you can enter the new server URL. Your latest server URL is saved in the settings.
+
+## Local workspace
+This allows you to select the folder in which you want to download a project. You will not be able to download a project if you do not have a workspace selected. The location of your workspace will be saved in settings.
+
+# Sidebar
+The sidebar is located on the left of the client. The sidebar keeps track of the directory in which you are working.
+
+## Directory navigation
+Shows the path to directory in which you are currently working. Has a 'back' and 'home' button (returns to './').
+
+## Add file
+adds a new file.
+
+## Save
+Saves the version of the file you are viewing to the server.
+
+## Download project
+Downloads the whole project (all files) to your local workspace. You must have set a local workspace (see Local workspace).
+
+## Upload file/directory
+Uploads a file/directory to the server. Uploads in the directory 

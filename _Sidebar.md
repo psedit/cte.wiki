@@ -10,6 +10,7 @@
     * [[Error Codes|Error codes]]
   * Client
     * [[Websocket API|Client websocket "Connector" api doc]] 
+    * [Full client API](https://psedit.github.io/cte/)
   * Server
     * [[Pyro and Services breakdown|]]
     * [[The Filesystem Service|The Filesystem Service]]

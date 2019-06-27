@@ -24,3 +24,4 @@ npm run build
 * Run the Docker image generated in the setup section using `docker run`
   * The server runs inside the container and listens on port 12345
   * To run the server interactively and map the container port to a host port, run `docker run -itp <host-port>:12345 teamcode`)
+  * The server hosts files inside `/app/file_root` in the container. By default, this folder is ephemeral, but it can be mapped to a folder on the host system using docker run's `--mount` option, e.g. by adding `--mount src=/path/to/host/folder,dst=/app/file_root,type=bind` after `docker run` in the previous command.

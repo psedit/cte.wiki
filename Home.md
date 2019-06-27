@@ -14,5 +14,7 @@ The following pages describe the communication protocol between the client and t
 - [[Error handling|Error codes]]
 - [[Message protocol|Server-Client messages]]
 
+Information about the tests implemented to check Client and Server functionality and instructions for running them can be found [[here|Testing]].
+
 ## Motivation & Limitations
 In this section we will discuss our design choices and the limitations of our project. Interested users can begin on [[the main page|Motivation and Limitations]].

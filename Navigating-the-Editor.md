@@ -13,6 +13,8 @@ This allows you to select the folder in which you want to download a project. Yo
 # Sidebar
 The sidebar is located on the left of the client. The sidebar keeps track of the directory in which you are working.
 
+[[images/Sidebar.png]]
+
 ## Directory navigation
 Shows the path to directory in which you are currently working. Has a 'back' and 'home' button (returns to './').
 

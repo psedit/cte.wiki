@@ -21,7 +21,7 @@ You can install `wscat` using `npm install wscat`
 
 ## Services
 All services can be tested manually or with the code coverage tests (see above for code coverage).
-Start service: `python3 -m Pyro4 _the_service_.py`
+Start service: `python3 -m Pyro4.naming -m services _the_service_.py`
 
 ## Websocket and Filesystem
 A bunch of test scripts is provided in `src/server/test` to test various services. The current total code coverage is 85%.

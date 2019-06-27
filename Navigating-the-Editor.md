@@ -3,7 +3,7 @@ This section is dedicated to briefly explaining these components.
 
 # Toolbar
 
-[[toolbar.png]]
+[[images/toolbar.png]]
 
 The toolbar exists of a settings button which opens a menu, allowing the user to switch to another server and to set the local workspace. These settings can be changed at any time and they are saved in a local file in an invisible folder on the home directory (namely in home/.TeamCode-settings).
 
@@ -20,7 +20,7 @@ The sidebar is located on the left of the client. The sidebar keeps track of the
 
 ## Directory navigation
 
-[[file navigation.png]]
+[[images/file navigation.png]]
 
 Shows the path to directory in which you are currently working. Has a 'back' and 'home' button (returns to './').
 

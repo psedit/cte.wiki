@@ -1,4 +1,4 @@
-This page gives an overview of using the Connector API in the client. This page is intended for developers only.
+This page gives an overview of using the Connector API in the client.
 
 # Use and examples
 First, import Connector:

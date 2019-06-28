@@ -1,4 +1,4 @@
-## Collaborative Text Editor wiki
+## The TeamCode wiki
 This wiki contains multiple pages for end-users and developers.
 
 ## User Guide

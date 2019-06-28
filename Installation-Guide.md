@@ -2,8 +2,7 @@
 In order to get started quickly, you need to follow these steps:
 * Download the [source code](https://github.com/psedit/cte/archive/develop.zip)
 * Setup client:
-  * Install our prebuilt from our latest release.
-  * Or build it yourself:
+  * Build it yourself:
     * Install npm using apt package manager: `sudo apt install npm`, or directly from the [official website](https://nodejs.org/en/)
     * In `src/client`, run the instructions below.
     * The executable program can be found in  the `build` folder

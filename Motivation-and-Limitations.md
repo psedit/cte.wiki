@@ -1,4 +1,9 @@
 # Motivation
+## Electron-based client
+In order to make our editor easy to use and cross-platform, we decided to use electron.
+## Codemirror npm package
+Writing the editor mechanics is a project in its own right. Therefore, we decided to reuse a fairly known editor.
+
 ## Locking versus consensus algorithms
 Whenever multiple users are editing the same area in a file, conflicts will occur.
 The server can mitigate this by prioritizing one user or by merging the non-conflicting edits, but this usually doesn't perform as well as end-users expect.

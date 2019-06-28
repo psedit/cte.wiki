@@ -9,7 +9,7 @@
     * [[Server-Client Messages|Server-Client messages]]
     * [[Error Codes|Error codes]]
   * Client
-    * [[Websocket API|Client websocket "Connector" api doc]] 
+    * [[Websocket API|Client websocket "Connector" api doc]]
     * [Full client API](https://psedit.github.io/cte/)
   * Server
     * [[Pyro and Services breakdown|]]

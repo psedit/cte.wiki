@@ -16,5 +16,5 @@
     * [[The Filesystem Service|The Filesystem Service]]
     * [[The Websocket Service|The Websocket Service]]
     * [[File Structure - Piece Table|File content structures]]
-  * [[Testing|Testing]]
+    * [[Testing|Testing]]
 * [[Motivation & Limitations|Motivation and Limitations]]

@@ -11,39 +11,20 @@ Pyro uses decorators to declare its visibility to other processes:
 class Filesystem(Service):
     ...
 ```
-Although most Pyro functionality is abstracted to the `Service` class, which we describe in a section below.
-
-
-## Async
-_todo_
+Most Pyro functionality, however, is abstracted to the `Service` class, which we describe in a section below.
 
 ## The Service class
 The `Service` class provides the basic functionality for communication, and therefore all services must inherit it as a parent class.
 
-This class includes the following functions for message sending:
-
-``
-
+The class starts itself as a Pyro service, hooks into the message bus and can wrap messages so that the message bus can send them on to other services. Additionally, it allows message handlers to wait for a response to a request message they've sent. The way messages work is described in more detail in the [[client-server message list|Server Client messages]] and the documentation about the message bus (see below).
 
 ## Message bus
 The `MessageBus` service is a special service responsible for relaying messages between other services. For more information on its implementation, see [[this page|Message Bus]].
 
 ## Message handling
-
-Like this, we can easily indicate to the message bus which functions can handle certain messages,
-which can then be called when such a message enters the system.
-For example, the following function will receive (only) messages of the type `file-content-request`.
-These messages enter the system via the websocket service as a message from a client,
-and the decorator tells the message bus where to send it.
-```
-@message_type("file-content-request")
-async def _process_file_content_request(self, msg) -> None:
-    ...
-```
-
+Users of the service class can simply register functions to handle messages using the `message_type` decorator. The message bus simply calls the `handle_message` function on services, which demultiplexes the messages to the registered message handlers.
 
 A complete list of message types can be found in [[this section|Server Client messages]]
-
 
 
 ## An overview of the services

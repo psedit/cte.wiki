@@ -4,14 +4,13 @@ In order to get started quickly, you need to follow these steps:
 * Setup client:
   * Install our prebuilt from our latest release.
   * Or build it yourself:
-    * Install npm using apt package manager: `sudo apt install npm`, or directly from the [official website](https://nodejs.org/en/)
+    * Install npm using your package manager, e.g. `sudo apt install npm`, or directly from the [official website](https://nodejs.org/en/)
     * In `src/client`, run the instructions below.
     * The executable program can be found in  the `build` folder
 * Setup server:
   * Install [Docker](https://docker.com)
   * Go to the `src/server` directory.
   * Build the Docker image using `docker build -t teamcode .`
-      * (the image will probably be uploaded to docker repos at some point, but don't quote us on that)
 
 ## Building and running
 ### Client

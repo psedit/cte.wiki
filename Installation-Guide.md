@@ -16,7 +16,6 @@ In order to get started quickly, you need to follow these steps:
 ## Building and running
 ### Client
 ```
-cd src/client
 npm install
 npm run build
 ```

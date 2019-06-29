@@ -1,8 +1,3 @@
-# Client
-_TBD_
-
-npm packages can be tested automatically. Refer to the particular documentation for more details.
-
 # Server
 The whole server can be built and run as a docker image, easing deploying and testing the server architecture. In this section, we'll describe the way the server employs testing strategies and outline why we chose particular ways of testing.
 
